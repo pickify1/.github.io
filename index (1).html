@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pickify Agency | Shopify & E-commerce Experts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+    header {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                  url('https://images.unsplash.com/photo-1521790361557-9a9a1e7e2f95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80') no-repeat center/cover;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      animation: fadeInDown 1s ease forwards;
+    }
+    header h2 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      animation: fadeInUp 1.5s ease forwards;
+    }
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.8);
+      padding: 15px;
+      text-align: center;
+      z-index: 1000;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #00d9ff;
+    }
+    section {
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .about, .services, .contact {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+    }
+    .about.visible, .services.visible, .contact.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header>
+    <h1>Pickify Agency</h1>
+    <h2>Shopify Store Design • E-commerce • Marketing</h2>
+  </header>
+
+  <section id="about" class="about">
+    <h3>About Us</h3>
+    <p>We are a team of Shopify & E-commerce experts helping businesses grow with professional store design, strategy, and marketing solutions. Pickify Agency is dedicated to delivering high-converting stores with modern design and optimized performance.</p>
+  </section>
+
+  <section id="services" class="services">
+    <h3>Our Services</h3>
+    <div class="services-grid">
+      <div class="card">
+        <h4>Shopify Store Design</h4>
+        <p>Custom, modern & high-converting Shopify stores tailored to your business niche.</p>
+      </div>
+      <div class="card">
+        <h4>E-commerce Strategy</h4>
+        <p>Data-driven growth strategies to scale your e-commerce business to the next level.</p>
+      </div>
+      <div class="card">
+        <h4>Digital Marketing</h4>
+        <p>Run effective ads, SEO, and campaigns to maximize reach and sales.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h3>Contact Us</h3>
+    <p>Email: hello@pickify.agency</p>
+    <p>WhatsApp: +92 300 1234567</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Pickify Agency | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Animate sections on scroll
+    const sections = document.querySelectorAll('.about, .services, .contact');
+    window.addEventListener('scroll', () => {
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          sec.classList.add('visible');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
